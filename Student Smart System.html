@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<!-- saved from url=(0058)http://127.0.0.1:5500/Smart-Student-Hub/index.html#courses -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<title>Student Smart System</title>
+
+<!-- ================= CSS ================= -->
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:#eef2f5;
+}
+header{
+  background:#0b3c5d;
+  color:#fff;
+  padding:20px;
+  text-align:center;
+}
+nav{
+  margin-top:10px;
+}
+nav button{
+  margin:5px;
+  padding:10px 15px;
+  border:none;
+  border-radius:4px;
+  background:#1e90ff;
+  color:#fff;
+  cursor:pointer;
+}
+nav button:hover{background:#0c74c9}
+
+.section{
+  display:none;
+  padding:20px;
+}
+.section.active{display:block}
+
+.card{
+  background:#fff;
+  padding:20px;
+  margin:15px auto;
+  max-width:900px;
+  border-radius:8px;
+  box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h2,h3{color:#0b3c5d}
+
+.small-btn{
+  padding:6px 12px;
+  margin:5px 0;
+  background:#28a745;
+  border:none;
+  color:white;
+  cursor:pointer;
+  border-radius:4px;
+}
+.small-btn:hover{background:#1e7e34}
+
+.back-btn{
+  background:#555;
+  color:white;
+  padding:8px 14px;
+  border:none;
+  cursor:pointer;
+  border-radius:4px;
+  margin-top:15px;
+}
+
+.mcq-option{
+  display:block;
+  margin:6px 0;
+  padding:8px;
+  border:1px solid #ccc;
+  cursor:pointer;
+  background:#f9f9f9;
+}
+.mcq-option:hover{background:#e3f2fd}
+
+footer{
+  background:#0b3c5d;
+  color:#fff;
+  text-align:center;
+  padding:10px;
+  margin-top:40px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Student Smart System</h1>
+<p>Learn • Practice • Grow</p>
+<nav>
+<button onclick="showSection(&#39;home&#39;)">Home</button>
+<button onclick="showSection(&#39;about&#39;)">About</button>
+<button onclick="showSection(&#39;courses&#39;)">Courses</button>
+<button onclick="showSection(&#39;mcqs&#39;)">MCQs</button>
+<button onclick="showSection(&#39;scholarships&#39;)">Scholarships</button>
+<button onclick="showSection(&#39;login&#39;)">Login</button>
+</nav>
+</header>
+
+<!-- ================= HOME ================= -->
+<div id="home" class="section">
+<div class="card">
+<h2>Welcome</h2>
+<p>
+Student Smart System ایک مکمل تعلیمی ویب سائٹ ہے جہاں:
+</p>
+<ul>
+<li>Courses with Start Now</li>
+<li>Full Notes (Page-length)</li>
+<li>Easy / Hard MCQs</li>
+<li>Country-wise Scholarships</li>
+<li>Free Learning Resources</li>
+</ul>
+</div>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<div id="about" class="section">
+<div class="card">
+<h2>About Us</h2>
+<p>
+یہ پلیٹ فارم خاص طور پر اسٹوڈنٹس کے لیے بنایا گیا ہے۔
+یہاں ہر سبجیکٹ کو step-by-step پڑھایا جاتا ہے،
+نوٹس، MCQs اور ویڈیوز کے ساتھ۔
+</p>
+<p>
+مقصد:  
+✔ Concept Clear کرنا  
+✔ Practice کرانا  
+✔ Future Scholarships Guide کرنا
+</p>
+</div>
+</div>
+
+<!-- ================= COURSES ================= -->
+<div id="courses" class="section">
+<div class="card">
+<h2>Courses</h2>
+
+<h3>Mathematics</h3>
+<button class="small-btn" onclick="openCourse(&#39;math&#39;)">Start Now</button>
+
+<h3>Physics</h3>
+<button class="small-btn" onclick="openCourse(&#39;physics&#39;)">Start Now</button>
+
+<h3>Computer Science</h3>
+<button class="small-btn" onclick="openCourse(&#39;cs&#39;)">Start Now</button>
+
+</div>
+</div>
+
+<!-- ================= COURSE DETAILS ================= -->
+<div id="courseDetail" class="section">
+<div class="card" id="courseContent"><h2>Physics – Motion</h2>
+    <p>
+    Motion وقت کے ساتھ پوزیشن کی تبدیلی ہے۔
+    Speed = Distance / Time
+    </p>
+    <a href="https://youtu.be/ybcNhKxD7TM?si=na1wz4A5Ei11D2aZ" target="_blank">Video</a></div>
+<button class="back-btn" onclick="showSection(&#39;courses&#39;)">Back to Courses</button>
+</div>
+
+<!-- ================= MCQS ================= -->
+<div id="mcqs" class="section active">
+<div class="card">
+<h2>MCQs Practice</h2>
+<button class="small-btn" onclick="loadMCQs(&#39;easy&#39;)">Easy</button>
+<button class="small-btn" onclick="loadMCQs(&#39;hard&#39;)">Hard</button>
+
+<h3 id="mcqQuestion">Speed formula?</h3>
+<div id="mcqOptions"><div class="mcq-option" onclick="alert(0==0?&#39;Correct&#39;:&#39;Wrong&#39;)">D/T</div><div class="mcq-option" onclick="alert(1==0?&#39;Correct&#39;:&#39;Wrong&#39;)">T/D</div><div class="mcq-option" onclick="alert(2==0?&#39;Correct&#39;:&#39;Wrong&#39;)">A/T</div></div>
+</div>
+</div>
+
+<!-- ================= SCHOLARSHIPS ================= -->
+<div id="scholarships" class="section">
+<div class="card">
+<h2>Scholarships</h2>
+
+<button class="small-btn" onclick="loadScholar(&#39;pak&#39;)">Pakistan</button>
+<button class="small-btn" onclick="loadScholar(&#39;india&#39;)">India</button>
+<button class="small-btn" onclick="loadScholar(&#39;turkey&#39;)">Turkey</button>
+<button class="small-btn" onclick="loadScholar(&#39;usa&#39;)">USA</button>
+<button class="small-btn" onclick="loadScholar(&#39;world&#39;)">Worldwide</button>
+
+<p id="schContent">NSP, Central Govt Scholarships</p>
+</div>
+</div>
+
+<!-- ================= LOGIN ================= -->
+<div id="login" class="section">
+<div class="card">
+<h2>Login / Signup</h2>
+<input type="text" placeholder="Name"><br><br>
+<input type="email" placeholder="Email"><br><br>
+<button class="small-btn" onclick="alert(&#39;Saved (Demo)&#39;)">Submit</button>
+</div>
+</div>
+
+<footer>
+<p>© 2026 Student Smart System</p>
+</footer>
+
+<!-- ================= JS ================= -->
+<script>
+function showSection(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+/* COURSES */
+function openCourse(c){
+  let html="";
+  if(c==="math"){
+    html=`<h2>Mathematics – Algebra</h2>
+    <p>
+    Algebra میں variables استعمال ہوتے ہیں۔
+    مثال: x + 5 = 10 → x = 5
+    </p>
+    <p>
+    Topics:
+    <ul>
+    <li>Variables</li>
+    <li>Equations</li>
+    <li>Expressions</li>
+    </ul>
+    </p>
+    <a href="https://www.youtube.com/watch?v=NybHckSEQBI" target="_blank">Video</a>`;
+  }
+  if(c==="physics"){
+    html=`<h2>Physics – Motion</h2>
+    <p>
+    Motion وقت کے ساتھ پوزیشن کی تبدیلی ہے۔
+    Speed = Distance / Time
+    </p>
+    <a href="https://youtu.be/ybcNhKxD7TM?si=na1wz4A5Ei11D2aZ" target="_blank">Video</a>`;
+  }
+  if(c==="cs"){
+    html=`<h2>Computer Science – HTML Basics</h2>
+    <p>
+    HTML ویب صفحات بنانے کے لیے استعمال ہوتی ہے۔
+    </p>
+    <a href="https://youtu.be/HcOc7P5BMi4?si=VLl_s3QALY_r84Ho" target="_blank">Video</a>`;
+  }
+  document.getElementById("courseContent").innerHTML=html;
+  showSection('courseDetail');
+}
+
+/* MCQS */
+const mcqData={
+easy:[
+{q:"2+2=?",o:["3","4","5"],a:1},
+{q:"HTML stands for?",o:["Markup","Machine","Math"],a:0}
+],
+hard:[
+{q:"Speed formula?",o:["D/T","T/D","A/T"],a:0},
+{q:"CPU is?",o:["Brain","Input","Output"],a:0}
+]
+};
+
+function loadMCQs(level){
+  const m=mcqData[level][Math.floor(Math.random()*mcqData[level].length)];
+  document.getElementById("mcqQuestion").innerText=m.q;
+  let ops="";
+  m.o.forEach((x,i)=>{
+    ops+=`<div class="mcq-option" onclick="alert(${i}==${m.a}?'Correct':'Wrong')">${x}</div>`;
+  });
+  document.getElementById("mcqOptions").innerHTML=ops;
+}
+
+/* SCHOLARSHIPS */
+function loadScholar(c){
+  let t="";
+  if(c==="pak")t="HEC, PEEF, Ehsaas Scholarships";
+  if(c==="india")t="NSP, Central Govt Scholarships";
+  if(c==="turkey")t="Türkiye Bursları (Fully Funded)";
+  if(c==="usa")t="Fulbright, University Aid";
+  if(c==="world")t="Erasmus+, Commonwealth, DAAD";
+  document.getElementById("schContent").innerText=t;
+}
+</script>
+
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+</body></html>
